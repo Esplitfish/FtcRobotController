@@ -8,7 +8,6 @@ import com.pedropathing.math.Pose;
 
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -22,7 +21,7 @@ public class AutoOpPedro extends TeleOP {
     Ball_system autoballer;
     Follower follower;
     final PoseFactory pose_factory = PoseFactory.degrees();
-    final Pose start_pose = pose_factory.of(0, 0, 0);
+    final Pose start_pose = pose_factory.of(0, 0, 180);
     final Pose launch_pose = pose_factory.of(10,10,90);
     final Pose parking_spot = pose_factory.of(0, 50, 0);
 

@@ -13,14 +13,14 @@ public class Drivetrain {
         motors[2] = hm.get(DcMotorEx.class, "Back Left Motor");
         motors[3] = hm.get(DcMotorEx.class, "Front Left Motor");
     }
-    public void accept_input(Gamepad gp, boolean headed){
+    public void accept_input(Gamepad gp, boolean guillotine){
         double x, y, r;
 
         // Is not headless
         x = gp.left_stick_x;
         y = -gp.right_stick_x;
         r = -gp.left_stick_y;
-        if (headed){
+        if (!guillotine){
             powers[0] = y + x - r; // BR
             powers[1] = y - x - r; // FR
             powers[2] = y - x + r; // BL

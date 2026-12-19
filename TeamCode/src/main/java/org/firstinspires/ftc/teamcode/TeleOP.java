@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.PedroPathing.Constants;
 public class TeleOP extends OpMode {
     Drivetrain main_train;
     Ball_system ball_ystem;
-    boolean headed = true;
+    boolean guillotine = true;
     boolean secretThirdOption=false;
     double xOffset=0;
     double yOffset=0;
@@ -32,12 +32,12 @@ public class TeleOP extends OpMode {
     }
     @Override
     public void loop(){
-        if (gamepad1.aWasPressed())headed=!headed;
-        if (headed) {
-            main_train.accept_input(gamepad1, headed);
+        if (gamepad1.aWasPressed()) guillotine =!guillotine;
+        if (!guillotine) {
+            main_train.accept_input(gamepad1, guillotine);
             main_train.apply_powers();
         }
-        else if(secretThirdOption){
+        else if (secretThirdOption){
             double forward = -gamepad1.left_stick_y;
             double lateral = gamepad1.left_stick_x;
             double turn = gamepad1.right_stick_x;
@@ -46,7 +46,7 @@ public class TeleOP extends OpMode {
         else{
             DrivePowers powers = ManualDrive.fieldCentric(
                     -gamepad1.left_stick_y,
-                    gamepad1.left_stick_x,
+                    -gamepad1.left_stick_x,
                     gamepad1.right_stick_x,
                     follower.pose().heading()
             );

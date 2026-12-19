@@ -13,14 +13,30 @@ public class Ball_system {
         motors[0] = hm.get(DcMotorEx.class, "Collector motor");
         motors[1] = hm.get(DcMotorEx.class, "Launcher motor");
         launch_loader = hm.get(Servo.class, "Loader servo");
-        motors[0].setDirection(DcMotorEx.Direction.REVERSE);
+        motors[1].setDirection(DcMotorEx.Direction.REVERSE);
     }
     public void accept_input_gamepad(Gamepad gp){
         powers[0] = gp.left_trigger; // Collector
         powers[1] = gp.right_trigger; // Launcher
         if (gp.right_bumper) powers[1] = -1.0;
-        if (gp.yWasPressed()) launch_loader.setPosition(0.5);
-        if (gp.yWasReleased()) launch_loader.setPosition(0.0);
+        if (gp.yWasPressed()){
+            launch_loader.setPosition(0.5);
+        }
+        if (gp.yWasReleased()){
+            launch_loader.setPosition(0);
+        }
+        if (gp.xWasPressed()){
+            launch_loader.setPosition(-0.5);
+        }
+        if (gp.xWasReleased()){
+            launch_loader.setPosition(0);
+        }
+        if (gp.bWasPressed()){
+            launch_loader.setPosition(-1);
+        }
+        if (gp.bWasReleased()){
+            launch_loader.setPosition(0);
+        }
     }
     public void apply_powers(){
         motors[0].setPower(powers[0]);

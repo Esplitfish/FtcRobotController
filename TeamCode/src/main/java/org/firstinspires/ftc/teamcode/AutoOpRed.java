@@ -22,8 +22,8 @@ import org.firstinspires.ftc.teamcode.PedroPathing.Constants;
 public class AutoOpRed extends TeleOP{
     private Follower follower;
     private final PoseFactory pose_factory = PoseFactory.degrees();
-    private final Pose start_pose = pose_factory.of(10, 131, 270);
-    private final Pose end_pose = pose_factory.of(10, 116, 270);
+    private final Pose start_pose = pose_factory.of(10, 130, 270);
+    private final Pose end_pose = pose_factory.of(10, 115, 270);
     private Path start_to_end(){
         return line(start_pose, end_pose).linear(start_pose, end_pose);
     }

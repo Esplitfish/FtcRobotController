@@ -20,23 +20,12 @@ public class Ball_system {
         powers[1] = gp.right_trigger; // Launcher
         if (gp.right_bumper) powers[1] = -1.0;
         if (gp.yWasPressed()){
-            launch_loader.setPosition(0.5);
+            launch_loader.setPosition(5);
         }
         if (gp.yWasReleased()){
             launch_loader.setPosition(0);
         }
-        if (gp.xWasPressed()){
-            launch_loader.setPosition(-0.5);
-        }
-        if (gp.xWasReleased()){
-            launch_loader.setPosition(0);
-        }
-        if (gp.bWasPressed()){
-            launch_loader.setPosition(-1);
-        }
-        if (gp.bWasReleased()){
-            launch_loader.setPosition(0);
-        }
+
     }
     public void apply_powers(){
         motors[0].setPower(powers[0]);

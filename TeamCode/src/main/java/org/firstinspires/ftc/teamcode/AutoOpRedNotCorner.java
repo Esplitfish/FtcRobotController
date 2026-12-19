@@ -8,7 +8,6 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-import com.pedropathing.api.Paths.*;
 import static com.pedropathing.api.Paths.line;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
@@ -19,11 +18,11 @@ import org.firstinspires.ftc.teamcode.PedroPathing.Constants;
 
 
 @Autonomous
-public class AutoOpBlu extends TeleOP{
+public class AutoOpRedNotCorner extends TeleOP{
     private Follower follower;
     private final PoseFactory pose_factory = PoseFactory.degrees();
-    private final Pose start_pose = pose_factory.of(130, 10, 180);
-    private final Pose end_pose = pose_factory.of(130, 25, 180);
+    private final Pose start_pose = pose_factory.of(10, 60, 0);
+    private final Pose end_pose = pose_factory.of(13, 100, 0);
     private Path start_to_end(){
         return line(start_pose, end_pose).linear(start_pose, end_pose);
     }

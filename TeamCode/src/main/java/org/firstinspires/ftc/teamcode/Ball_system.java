@@ -19,10 +19,10 @@ public class Ball_system {
         powers[0] = gp.left_trigger; // Collector
         powers[1] = gp.right_trigger; // Launcher
         if (gp.yWasPressed()){
-            launch_loader.setPosition(5);
+            launch_loader.setPosition(0.6);
         }
         if (gp.yWasReleased()){
-            launch_loader.setPosition(0);
+            launch_loader.setPosition(0.1);
         }
 
     }

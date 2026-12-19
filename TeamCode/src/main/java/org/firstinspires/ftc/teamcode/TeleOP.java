@@ -29,10 +29,15 @@ public class TeleOP extends OpMode {
     public void start(){
         follower.setPose(OpModeStorage.auto_end_pose);
         follower.update();
+        telemetry.log().add("guillotined.");
     }
     @Override
     public void loop(){
-        if (gamepad1.aWasPressed()) guillotine =!guillotine;
+        if (gamepad1.aWasPressed()){
+            guillotine =!guillotine;
+            if (guillotine) telemetry.log().add("guillotined.");
+            else telemetry.log().add("unguillotined.");
+        }
         if (!guillotine) {
             //main_train.accept_input(gamepad1, guillotine);
             //main_train.apply_powers();
@@ -59,5 +64,6 @@ public class TeleOP extends OpMode {
         follower.update();
         ball_ystem.accept_input_gamepad(gamepad1);
         ball_ystem.apply_powers();
+        telemetry.update();
     }
 }

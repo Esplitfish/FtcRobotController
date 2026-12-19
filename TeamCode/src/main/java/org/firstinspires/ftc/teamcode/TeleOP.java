@@ -34,14 +34,18 @@ public class TeleOP extends OpMode {
     public void loop(){
         if (gamepad1.aWasPressed()) guillotine =!guillotine;
         if (!guillotine) {
-            main_train.accept_input(gamepad1, guillotine);
-            main_train.apply_powers();
+            //main_train.accept_input(gamepad1, guillotine);
+            //main_train.apply_powers();
+            double forward = -gamepad1.left_stick_y;
+            double lateral = -gamepad1.left_stick_x;
+            double turn = -gamepad1.right_stick_x;
+            follower.manual(forward, lateral, turn);
         }
         else if (secretThirdOption){
-            double forward = -gamepad1.left_stick_y;
-            double lateral = gamepad1.left_stick_x;
-            double turn = gamepad1.right_stick_x;
-            follower.manual(forward, lateral, turn);
+            //double forward = -gamepad1.left_stick_y;
+            //double lateral = gamepad1.left_stick_x;
+            //double turn = gamepad1.right_stick_x;
+            //follower.manual(forward, lateral, turn);
         }
         else{
             DrivePowers powers = ManualDrive.fieldCentric(

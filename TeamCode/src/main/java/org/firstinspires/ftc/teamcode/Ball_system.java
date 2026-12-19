@@ -18,7 +18,6 @@ public class Ball_system {
     public void accept_input_gamepad(Gamepad gp){
         powers[0] = gp.left_trigger; // Collector
         powers[1] = gp.right_trigger; // Launcher
-        if (gp.right_bumper) powers[1] = -1.0;
         if (gp.yWasPressed()){
             launch_loader.setPosition(5);
         }

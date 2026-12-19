@@ -43,7 +43,7 @@ public class TeleOP extends OpMode {
             //main_train.apply_powers();
             double forward = -gamepad1.left_stick_y;
             double lateral = -gamepad1.left_stick_x;
-            double turn = -gamepad1.right_stick_x;
+            double turn = gamepad1.right_stick_x;
             follower.manual(forward, lateral, turn);
         }
         else if (secretThirdOption){
